@@ -1,0 +1,61 @@
+/* Stays on screen while scrolling through the pages */
+.pdf-download {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 1;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: var(--letu-navy);
+  border-radius: 0.375rem;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+}
+.pdf-download:hover { color: var(--letu-navy); background: var(--letu-gold); }
+.pdf-download:focus-visible { outline: 2px solid var(--letu-navy); outline-offset: 2px; }
+
+/* The grey behind the pages, like a PDF viewer. Wider than the column around it, so the pages are large enough to read. */
+.pdf-pages {
+  width: min(100vw - 3rem, 62rem);
+  margin: 0.75rem 0 0 50%;
+  padding: 1rem;
+  background: #e5e7eb;
+  border-radius: 0.5rem;
+  transform: translateX(-50%);
+}
+.pdf-page { position: relative; background: #fff; border: 1px solid #c4c7cc; }
+.pdf-page + .pdf-page { margin-top: 1rem; }
+.pdf-page canvas { display: block; width: 100%; height: auto; }
+
+/* What pdf.js expects for its text layer: invisible text lined up over the image */
+.pdf-page .textLayer {
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+}
+.pdf-page .textLayer :is(span, br) {
+  position: absolute;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform: scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+  transform-origin: 0 0;
+}
+.pdf-page .textLayer ::selection { background: rgb(0 90 200 / 25%); }
+
+/* Printing gives only the audit's pages, filling the paper they were laid out for */
+@media print {
+  @page { size: letter; margin: 0; }
+  .site-header, .audience, .site-footer, main .uploads, .privacy, #status, .pdf-download { display: none; }
+  main { max-width: none; padding: 0; }
+  .pdf-pages { width: auto; margin: 0; padding: 0; background: none; transform: none; }
+  .pdf-page { border: 0; }
+  .pdf-page + .pdf-page { margin-top: 0; break-before: page; }
+  .pdf-page .textLayer { display: none; }
+}

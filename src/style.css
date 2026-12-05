@@ -1,0 +1,65 @@
+:root {
+  --letu-navy: #001439;
+  --letu-gold: #f8b435;
+  font-family: "Libre Franklin Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+main { max-width: 52rem; margin: 0 auto; padding: 2rem; }
+
+/* The header and footer span the page, with their text lined up with main */
+.site-header, .site-footer { padding: 1rem max(2rem, (100% - 48rem) / 2); }
+
+.site-header {
+  color: #fff;
+  background: var(--letu-navy);
+  border-bottom: 4px solid var(--letu-gold);
+}
+.site-header h1 { margin: 0; }
+
+/* Who the site is for, right under the title */
+.audience {
+  margin: 0;
+  padding: 0.6rem max(2rem, (100% - 48rem) / 2);
+  color: var(--letu-navy);
+  background: #fff7e6;
+  border-bottom: 1px solid #f1d9a8;
+}
+
+.help { flex: 1 1 16rem; align-self: center; }
+.help h2 { margin-top: 0; color: var(--letu-navy); }
+.help p { margin: 0 0 0.75rem; }
+.privacy { margin: 0 0 1rem; color: #444; }
+
+#status:empty { margin: 0; }
+#status.error, #status.warning { padding: 0.5rem 0.75rem; font-weight: 600; border-left: 4px solid; }
+#status.error { color: #b91c1c; background: #fef2f2; }
+#status.warning { color: #92600a; background: #fff7e6; }
+
+.site-footer {
+  font-size: 0.85rem;
+  color: #555;
+  border-top: 1px solid #ccc;
+}
+
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+h2 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+h2 small { font-weight: normal; color: #666; }
+
+.dump {
+  border-collapse: collapse;
+  font: 12px/1.4 ui-monospace, Consolas, monospace;
+}
+.dump th, .dump td {
+  padding: 1px 8px;
+  text-align: right;
+  white-space: pre;
+  border-bottom: 1px solid #eee;
+}
+.dump th:last-child, .dump td:last-child { text-align: left; }
+.dump .eol::after { content: " ⏎"; color: #bbb; }

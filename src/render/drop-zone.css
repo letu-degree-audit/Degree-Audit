@@ -1,0 +1,35 @@
+.uploads { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+
+.drop-zone {
+  width: 13rem;
+  height: 13rem;
+  padding: 1.5rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+  border: 2px dashed var(--letu-navy);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+/* Keeps dragging over the text inside from counting as leaving the box */
+.drop-zone > * { pointer-events: none; }
+
+.drop-zone:hover, .drop-zone.dragging { background: #fff7e6; border-color: var(--letu-gold); }
+.drop-zone:focus-within { outline: 2px solid var(--letu-navy); outline-offset: 2px; }
+.drop-zone.loaded { border-style: solid; }
+.drop-zone.locked, .drop-zone.locked:hover { color: #666; background: #f7f7f7; border-color: #bbb; cursor: not-allowed; }
+
+/* Hidden, but still reachable by keyboard */
+.drop-zone input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.drop-zone strong, .drop-zone .icon { color: var(--letu-navy); }
+.drop-zone.locked strong, .drop-zone.locked .icon { color: #666; }
+.drop-zone .icon { font-size: 3rem; line-height: 1; }
+.drop-zone .icon svg { display: block; }
+.drop-zone .file-name, .drop-zone .note { font-size: 0.85rem; color: #555; overflow-wrap: anywhere; }
+.drop-zone.loaded .note { display: none; } /* leaves room for a long file name */
+.drop-zone.loaded .file-name { display: -webkit-box; flex-shrink: 0; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.drop-zone.loaded::after { content: "Click or drop to replace"; font-size: 0.85rem; color: #555; }
