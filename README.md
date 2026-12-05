@@ -15,7 +15,7 @@ By Skyler Fritz and Brandon Bryant for COSC4303 Software Engineering II, FA 2026
 
 ## Using it
 
-Open **https://skylerfritz.github.io/Degree-Audit/**, then:
+Open **https://letu-degree-audit.github.io/Degree-Audit/**, then:
 
 1. **Progress report:** in Colleague, click Student Planning, go to My Progress, click
    **Expand All**, then click Print and choose **Save as PDF** as the destination.
@@ -31,7 +31,7 @@ Open **https://skylerfritz.github.io/Degree-Audit/**, then:
 Requires [Node](https://nodejs.org) 22.13 or newer (the PDF library needs it) and Git.
 
 ```bash
-git clone https://github.com/SkylerFritz/Degree-Audit.git
+git clone https://github.com/letu-degree-audit/Degree-Audit.git
 cd Degree-Audit
 npm install
 npm run dev
@@ -61,10 +61,14 @@ How the code fits together:
 ## Deploying
 
 `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every
-push to `main`. One-time setup by the repo owner: Settings → Pages → Source: **GitHub
-Actions**. GitHub Pages only publishes from a public repo on a free account. A private
-repo needs GitHub Pro, which is free for students through GitHub Education. The
-published site is public either way.
+push to `main`; Actions → Deploy to GitHub Pages → Run workflow redeploys by hand. The
+repo belongs to the `letu-degree-audit` organization so the project doesn't depend on
+any one person's account, and it has to stay public: a free organization only
+publishes Pages sites from public repos. If Pages ever gets turned off, turn it back on
+under Settings → Pages → Source: **GitHub Actions**.
+
+Commit history from before the move to the organization (December 2026) is in a private
+archive; ask the organization's owners for access.
 
 `npm run build` makes plain static files in `dist/`, so the site can also be hosted
 anywhere else that serves files, as long as it serves `.mjs` files as JavaScript (GitHub
